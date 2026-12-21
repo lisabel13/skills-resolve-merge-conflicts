@@ -1,9 +1,10 @@
 name: Step 1
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
-    types: [opened]
+    types: [opened, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,6 +30,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
 
       - name: Get response templates
         uses: actions/checkout@v4
